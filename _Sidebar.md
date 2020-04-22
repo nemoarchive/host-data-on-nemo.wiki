@@ -9,3 +9,5 @@ Overview
 [3. Display manuscript data on NeMO Analytics](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Display-manuscript-data-on-NeMO-Analytics)
 
 [4. Data formatting for upload to NeMO Analytics](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Data-formatting-for-upload-to-NeMO-Analytics)
+
+[5. Data tracking and citation with unique identifiers](https://github.com/nemoarchive/host-data-on-nemo/wiki/Data-tracking-and-citation-with-unique-identifiers)
