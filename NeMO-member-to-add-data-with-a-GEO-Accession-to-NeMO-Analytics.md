@@ -221,6 +221,8 @@ For more information about the bundling process and a description of the output 
 
 While there are multiple ways to upload the bundled data to the cloud, the easiest way is probably passing an input directory to the script as an argument.
 
+NOTE: If you elect to not run this command as user "nemo\_dmz" then you must be in the "nemo" usergroup to read the file being assigned to GOOGLE\_AUTHENTICATION\_CREDENTIALS variable, or else supply your own valid credentials file to that variable
+
 ```
 sudo GOOGLE_APPLICATION_CREDENTIALS=~nemo_dmz/.gsutil/nemo-analytics__archive-file-transfer.json PATH=:/usr/local/common/Python-3.7.2/bin:$PATH LD_LIBRARY_PATH=/usr/local/packages/hdf5/lib:$LD_LIBRARY_PATH PYTHONPATH=/local/projects-t3/NEMO/bin/cron/gEAR/lib:$PYTHONPATH -u nemo_dmz /usr/local/common/Python-3.7.2/bin/python3 /local/projects-t3/NEMO/bin/cron/analytics/cron_uploader/nemo_upload_crawler.py -id <input_dir> -ob /local/scratch/nemoanalytics_uploader/ -s /local/devel/sadkins/nemo_bin/get_sample_by_file/BICCN_Merged_2020Q1.xlsx
 ```
