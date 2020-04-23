@@ -33,6 +33,11 @@ If the data is not available at GEO then download the data from GEO using the sc
 #GSE69952
 #GSE56899
 ##https://www.bioconductor.org/packages/release/bioc/vignettes/recount/inst/doc/recount-quickstart.html
+
+if (!requireNamespace("BiocManager", quietly = TRUE))
+    install.packages("BiocManager")
+BiocManager::install()
+
 library(BiocManager)
 BiocManager::install("GEOquery")
 library(GEOquery)
