@@ -62,11 +62,15 @@ write.table(obs,file="~/Desktop/IDGSE69952_COLmeta.tab",sep="\t",row.names=F,quo
   
 # Download the supplementary files
 sfiles = getGEOSuppFiles('GSE69952',fetch_files=T)
+fnames = rownames(sfiles)
   
+# Check the fnames to idenitfy the index of the file and replace the index
+countsFileName = fnames[1]
+ 
 # Read the FPKM values from the supplementary files and write the expression matrix  
-count=read.csv("~/Desktop/GSE69952/GSE69952_fpkm-matrix.csv",header=T,check.names=F)
+count=read.csv(countsFile, header=T, check.names=F)
 names(count)[1]="observations"
-write.table(count,file="~/Desktop/IDGSE69952_DataMTX.txt",sep="\t",quote=F,row.names=F)
+write.table(count,file="~/Desktop/IDgse123021_DataMTX.txt", sep="\t", quote=F, row.names=F)
   
 # get ensemble annotation_info. Change the database to point to the right database name. 
 # Here we are using the mouse annotation database
