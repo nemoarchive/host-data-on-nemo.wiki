@@ -12,7 +12,7 @@ This vignette walks you through the process of downloading a dataset using a GEO
 ### 1.a Download data from recount
 Search for the data on this website: https://jhubiostatistics.shinyapps.io/recount/ using the Genbank Project ID (SRPXXXXXX) or EBI ID (ERPXXXXXX). If this data is available then use the following code to download the data:
 
-`
+```
 project_info <- abstract_search('GSE61491')
  download_study(project_info$project)  
 
@@ -23,12 +23,12 @@ project_info <- abstract_search('GSE61491')
 rse <- scale_counts(rse_gene)  
 colData(rse)$group <- sample_info$group 
 colData(rse)$gene_target <- sample_info$gene_target 
-` 
+``` 
 
 ### 1.b Download data from GEO
 If the data is not available at GEO then download the data from GEO using the script below. Please modify it as needed. At the end of running this script
 
-`
+```
 #GSE123021
 #GSE69952
 #GSE56899
@@ -41,8 +41,6 @@ library("biomaRt")
 #######
 
 #######
-project_info <- abstract_search('GSE123021')
-if (nrow(file)!=0) {
   
   # Retrieve the expression matrix
   data <- getGEO('GSE69952',GSEMatrix=TRUE)
@@ -83,9 +81,8 @@ if (nrow(file)!=0) {
   
   # Write the row metadata to the file
   write.table(genes.ann,file="IDgse123021_ROWmeta.tab",sep="\t",quote=F,row.names=F)
-  
-}
-`
+
+```
 
 
 ## 5. Convert gEAR properties file to JSON
