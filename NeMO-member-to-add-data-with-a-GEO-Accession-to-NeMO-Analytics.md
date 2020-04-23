@@ -24,3 +24,17 @@ rse <- scale_counts(rse_gene)  
 colData(rse)$group <- sample_info$group 
 colData(rse)$gene_target <- sample_info$gene_target 
 ` 
+
+## 5. Convert gEAR properties file to JSON
+gEAR requires that the dataset has some required properties in a JSON format. This step converts the tab named _metadata_in the Excel file to a JSON file and converts the values from the first two columns with the names _filed_ and _value_. 
+
+An example of the Excel file with the properties can be found here: https://umgear.org/user_templates/metadata_template.xlsx 
+
+From Unix command line execute the following command:
+`
+convert_excel_metadata_to_json.py -i <Excel filename> -o <Output file name>
+`
+
+Please verify that your JSON looks something like this:
+`
+`
