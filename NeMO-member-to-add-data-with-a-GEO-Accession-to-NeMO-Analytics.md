@@ -40,12 +40,11 @@ BiocManager::install()
 library(BiocManager)
 BiocManager::install("GEOquery")
 library(GEOquery)
-library("biomaRt")
+library(biomaRt)
+library(recount)
 
-#######
+setwd("./")
 
-#######
-  
 # Retrieve the expression matrix
 data <- getGEO('GSE69952',GSEMatrix=TRUE)
   
@@ -58,8 +57,7 @@ obs$replicate <- ave( 1:nrow(obs), obs$group,obs$type, factor( obs$type), FUN=fu
   
 # Write the observations file to the file system
 write.table(obs,file="IDGSE69952_COLmeta.tab",sep="\t",row.names=F,quote=F)
-  
-# Download the supplementary files
+ 
 sfiles = getGEOSuppFiles('GSE69952',fetch_files=T)
 fnames = rownames(sfiles)
   
@@ -69,7 +67,7 @@ countsFileName = fnames[1]
 # Read the FPKM values from the supplementary files and write the expression matrix  
 count=read.csv(countsFileName, header=T, check.names=F)
 names(count)[1]="observations"
-write.table(count,file="IDGSE69952_DataMTX.txt", sep="\t", quote=F, row.names=F)
+rownames(count)=count$observations
   
 # get ensemble annotation_info. Change the database to point to the right database name. 
 # Here we are using the mouse annotation database
@@ -82,12 +80,23 @@ names(ensembl)[2]="gene_symbol"
 ####prepare genes.tab #############
 genes=data.frame(row.names(count))
 names(genes)="ensembl_ID"
-genes.ann=merge(ensembl,genes,by.x="Gene.stable.ID",by.y="ensembl_ID")
-names(genes.ann)=c("ensembl_ID","gene_symbol")
-  
+genes.ann=merge(ensembl,genes,by.x="gene_symbol",by.y="ensembl_ID")
+names(genes.ann)=c("gene_symbol","ensembl_ID")
+genes.ann = genes.ann[,c(2:1)]
+
+keep.index = match(count$observations,genes.ann$gene_symbol)
+count$ensembl_ID = genes.ann$ensembl_ID[keep.index]
+if(length(is.na(keep.index))>0){
+	count = count[-which(is.na(keep.index)),]
+}
+count[,1] = count[,'ensembl_ID'] ## overwrite gene id's with ensembl id's 
+count = count[,-which(colnames(count)=='ensembl_ID')] ## delete duplicate 
+colnames(count)[1] = 'ensembl_ID' ## rename first column containing ensembl id's 
+
+write.table(count,file="IDGSE69952_DataMTX.txt", sep="\t", quote=F, row.names=F)
+
 # Write the row metadata to the file
 write.table(genes.ann,file="IDGSE69952_ROWmeta.tab",sep="\t",quote=F,row.names=F)
-
 ```
 ## 2. Create gEAR properties file
 Create an Excel spreadsheet using this as an example: https://umgear.org/user_templates/metadata_example.xlsx. The highlighted fields in _value_ column are required. Once the file is saved you will be converting this to a JSON file as described in the next step.
@@ -183,23 +192,4 @@ The script expects the following files to be present:
 ## 5. Upload/move files to NeMO Archive 
 In this step you will upload/move the files to the NeMO Archive folder from where automated scripts will pick up the files and move them to NeMO Analytics. If you need to force a manual move you may follow the alternate instructions below.
 
-Place the H5AD and JSON files in incoming/brain/other/grant/\<GSEXXX\> directory. 
-
-NOTE: The following commands are recommended to be run as user "nemo_dmz" via a `sudo -u nemo_dmz` call.  This is to ensure output files are uniformly owned by the same user and escape potential permissions issues.
-
-### Preprocess and validate H5AD/JSON files
-
-```
-sudo PATH=/usr/local/packages/python-3.5.2/bin:$PATH LD_LIBRARY_PATH=/usr/local/packages/python-3.5.2/lib:$LD_LIBRARY_PATH -u nemo_dmz /usr/local/packages/python-3.5.2/bin/python3 /local/devel/sadkins/nemo_bin/preprocess_nemo_bundles.py -I <input_dir> -o <preprocess_output_file>
-```
-where <input_dir> is the full path to the input directory, and <preprocess_output_file> is where the output should be written.  
-
-The <preprocess_output_file> will contain information for the files that passed QC-checks, and the files in the "incoming" directory will be moved to a directory in "processed" (replace "incoming" with "processed in your directory path to view them).  This file is passed as input into bundle_nemo_files.pl
-
-### Bundle the H5AD/JSON file together:
-
-`sudo SGE_CELL=igs SGE_CLUSTER_NAME=igs SGE_ROOT=/usr/local/packages/sge-root PATH=/usr/local/packages/sge-root/bin/lx24-amd64:$PATH -u nemo_dmz /local/devel/sadkins/nemo_bin/bundle_nemo_files.pl -i <input_file>`
-
-where <input_file> will be the <preprocess_output_file> from the previous command.
-
-This command will use "tar" to archive the H5AD and JSON files into an area in the "release" public area under the filename "\<GSEXXX\>.h5ad.tar".  If the original file directory was in incoming/brain/other/grant/\<GSEXXX\> the bundle will be located in release/brain/other/grant/\<GSEXXX\>
+Place the H5AD and JSON files in incoming/other/grant/\<GSEXXX\> directory. 
