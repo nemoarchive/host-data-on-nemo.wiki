@@ -1,11 +1,10 @@
 This vignette walks you through the process of downloading a dataset using a GEO ID either from recount or GEO and creating a format that can be imported into NeMO Analytics. This vignette is written with the perspective of a member of NeMO Team. This vignette requires the following high-level steps:
 
 1. Download data from recount/GEO and create 3-tab file with experimental metadata, column metadata, and expression matrix
-2. Convert row metadata into ENSEMBL IDs and filter matrix to only include matching rows
-3. Create gEAR properties file
+2. Create gEAR properties file
+3. Convert gEAR properties file to JSON
 4. Convert the 3-tab format to H5AD
-5. Convert gEAR properties file to JSON
-6. Upload/move files to NeMO Archive 
+5. Upload/move files to NeMO Archive 
 
 ## 1. Download the dataset
 * Modify and run the following R script either at the command line or through R Studio to download data. First, check to see if the data is available at recount and use the recount code, else use the code specific for GEO
@@ -90,17 +89,10 @@ names(genes.ann)=c("ensembl_ID","gene_symbol")
 write.table(genes.ann,file="IDGSE69952_ROWmeta.tab",sep="\t",quote=F,row.names=F)
 
 ```
-## 2. Convert row metadata into ENSEMBL IDs and filter matrix to only include matching rows
-To standardize loads into NeMO Analytics we use ENSEMBL IDs. This step takes the downloaded information which stores gene names as the row metadata and converts them to the best matching ENSEMBL annotation and adds the corresponding ENSEMBL IDs.
+## 2. Create gEAR properties file
+Create an Excel spreadsheet using this as an example: https://umgear.org/user_templates/metadata_example.xlsx. The highlighted fields in _value_ column are required. Once the file is saved you will be converting this to a JSON file as described in the next step.
 
-```
-
-```
-
-## 3. Create gEAR properties file
-## 4. Convert the 3-tab format to H5AD
-
-## 5. Convert gEAR properties file to JSON
+## 3. Convert gEAR properties file to JSON
 gEAR requires that the dataset has some required properties in a JSON format. This step converts the tab named _metadata_ in the Excel file to a JSON file and converts the values from the first two columns with the names _filed_ and _value_. 
 
 An example of the Excel file with the properties can be found here: https://umgear.org/user_templates/metadata_example.xlsx 
@@ -108,7 +100,7 @@ An example of the Excel file with the properties can be found here: https://umge
 From Unix command line execute the following command:
 ```
 
-convert_excel_metadata_to_json.py -i <Excel filename> -o <Output file name>
+convert_excel_metadata_to_json.py -i <Excel filename> -o <GSE Prefix.json>
 ```
 
 Please verify that your JSON looks something like this:
@@ -173,3 +165,8 @@ Please verify that your JSON looks something like this:
   }
 }
 ```
+
+## 4. Convert the 3-tab format to H5AD
+
+
+## 5. Upload/move files to NeMO Archive 
