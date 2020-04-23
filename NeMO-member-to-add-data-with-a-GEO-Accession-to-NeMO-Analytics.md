@@ -192,4 +192,23 @@ The script expects the following files to be present:
 ## 5. Upload/move files to NeMO Archive 
 In this step you will upload/move the files to the NeMO Archive folder from where automated scripts will pick up the files and move them to NeMO Analytics. If you need to force a manual move you may follow the alternate instructions below.
 
-Place the H5AD and JSON files in incoming/other/grant/\<GSEXXX\> directory. 
+Place the H5AD and JSON files in incoming/brain/other/grant/\<GSEXXX\> directory. 
+
+NOTE: The following commands are recommended to be run as user "nemo_dmz" via a `sudo -u nemo_dmz` call.  This is to ensure output files are uniformly owned by the same user and escape potential permissions issues.
+
+### Preprocess and validate H5AD/JSON files
+
+```
+sudo PATH=/usr/local/packages/python-3.5.2/bin:$PATH LD_LIBRARY_PATH=/usr/local/packages/python-3.5.2/lib:$LD_LIBRARY_PATH -u nemo_dmz /usr/local/packages/python-3.5.2/bin/python3 /local/devel/sadkins/nemo_bin/preprocess_nemo_bundles.py -I <input_dir> -o <preprocess_output_file>
+```
+where <input_dir> is the full path to the input directory, and <preprocess_output_file> is where the output should be written.  
+
+The <preprocess_output_file> will contain information for the files that passed QC-checks, and the files in the "incoming" directory will be moved to a directory in "processed" (replace "incoming" with "processed in your directory path to view them).  This file is passed as input into bundle_nemo_files.pl
+
+### Bundle the H5AD/JSON file together:
+```
+sudo SGE_CELL=igs SGE_CLUSTER_NAME=igs SGE_ROOT=/usr/local/packages/sge-root PATH=/usr/local/packages/sge-root/bin/lx24-amd64:$PATH -u nemo_dmz /local/devel/sadkins/nemo_bin/bundle_nemo_files.pl -i <input_file>
+```
+where <input_file> will be the <preprocess_output_file> from the previous command.
+
+This command will use "tar" to archive the H5AD and JSON files into an area in the "release" public area under the filename "\<GSEXXX\>.h5ad.tar".  If the original file directory was in incoming/brain/other/grant/\<GSEXXX\> the bundle will be located in release/brain/other/grant/\<GSEXXX\>
