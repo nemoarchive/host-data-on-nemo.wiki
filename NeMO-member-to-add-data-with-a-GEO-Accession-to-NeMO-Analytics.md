@@ -1,7 +1,7 @@
 This vignette walks you through the process of downloading a dataset using a GEO ID either from recount or GEO and creating a format that can be imported into NeMO Analytics. This vignette is written with the perspective of a member of NeMO Team. This vignette requires the following high-level steps:
 
-1. Download data from recount/GEO
-2. Create 3-tab file with experimental metadata, column metadata, and expression matrix
+1. Download data from recount/GEO and create 3-tab file with experimental metadata, column metadata, and expression matrix
+2. Convert row metadata into ENSEMBL IDs and filter matrix to only include matching rows
 3. Create gEAR properties file
 4. Convert the 3-tab format to H5AD
 5. Convert gEAR properties file to JSON
@@ -26,7 +26,7 @@ colData(rse)$gene_target <- sample_info$gene_target 
 ``` 
 
 ### 1.b Download data from GEO
-If the data is not available at GEO then download the data from GEO using the script below. Please modify it as needed. At the end of running this script
+If the data is not available at GEO then download the data from GEO using the script below. Please modify it as needed. At the end of running this script you will have three files with the prefix ID<GSEXXXXXX>, one for the expression matrix, one with column metadata, and one with row metadata. The row metadata will have gene symbols and will need to be converted to ENSEMBL IDs which is done in the next step.
 
 ```
 #GSE123021
@@ -86,7 +86,15 @@ names(genes.ann)=c("ensembl_ID","gene_symbol")
 write.table(genes.ann,file="IDGSE69952_ROWmeta.tab",sep="\t",quote=F,row.names=F)
 
 ```
+## 2. Convert row metadata into ENSEMBL IDs and filter matrix to only include matching rows
+To standardize loads into NeMO Analytics we use ENSEMBL IDs. This step takes the downloaded information which stores gene names as the row metadata and converts them to the best matching ENSEMBL annotation and adds the corresponding ENSEMBL IDs.
 
+```
+
+```
+
+## 3. Create gEAR properties file
+## 4. Convert the 3-tab format to H5AD
 
 ## 5. Convert gEAR properties file to JSON
 gEAR requires that the dataset has some required properties in a JSON format. This step converts the tab named _metadata_ in the Excel file to a JSON file and converts the values from the first two columns with the names _filed_ and _value_. 
@@ -94,11 +102,70 @@ gEAR requires that the dataset has some required properties in a JSON format. Th
 An example of the Excel file with the properties can be found here: https://umgear.org/user_templates/metadata_template.xlsx 
 
 From Unix command line execute the following command:
-`
+```
 
 convert_excel_metadata_to_json.py -i <Excel filename> -o <Output file name>
-`
+```
 
 Please verify that your JSON looks something like this:
-`
-`
+```
+// 20200423111323
+// https://umgear.org/user_templates/metadata_example.json
+
+{
+  "title": {
+    "value": "Human Fetal Cortex scRNAseq (Nowakowski et al. 2017 Science)"
+  },
+  "summary": {
+    "value": "Deep single-cell RNA-seq was generated from fetal human cortex ranging in age from 11 to 37 gestational weeks. A total of 3.4k cells were selected for visualization based on published cell type clusters.\n\nMajor cell types:\nRG = radial glia\noRG = outer radial glia\nvRG = ventricular radial glia\ntRG = truncated radial glia\nIPC = intermediate progenitor cell\nnEN = newborn excitatory neuron\nEN = excitatory neuron \nMGE = medial ganglionic eminence\nnIN = newborn inhibitory neuron\nIN = inhibitory neuron\nAstrocyte\nMicroglia\nOPC = oligodendrocyte precursor cell\nOther"
+  },
+  "dataset_type": {
+    "value": "single-cell-rnaseq"
+  },
+  "annotation_source": {
+    "value": "Ensembl"
+  },
+  "annotation_release_number": {
+    "value": 93
+  },
+  "geo_accession": {
+    "value": null
+  },
+  "contact_email": {
+    "value": "demo@email.com"
+  },
+  "contact_institute": {
+    "value": "Institute for Genome Sciences"
+  },
+  "contact_name": {
+    "value": "Joshua Orvis"
+  },
+  "sample_taxid": {
+    "value": 9606
+  },
+  "sample_organism": {
+    "value": "Homo sapiens"
+  },
+  "platform_id": {
+    "value": null
+  },
+  "instrument_model": {
+    "value": null
+  },
+  "library_selection": {
+    "value": null
+  },
+  "library_source": {
+    "value": null
+  },
+  "library_strategy": {
+    "value": null
+  },
+  "pubmed_id": {
+    "value": 29217575
+  },
+  "tags": {
+    "value": null
+  }
+}
+```
