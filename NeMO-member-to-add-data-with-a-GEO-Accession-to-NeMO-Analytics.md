@@ -176,8 +176,8 @@ The script expects the following files to be present:
 
 \<File Prefix\>_COLmeta.tab
 
-[File Prefix]_DataMTX.txt
+\<File Prefix\>_DataMTX.txt
 
-[File Prefix]_ROWmeta.tab
+\<File Prefix\>_ROWmeta.tab
 
 ## 5. Upload/move files to NeMO Archive 
