@@ -68,7 +68,7 @@ fnames = rownames(sfiles)
 countsFileName = fnames[1]
  
 # Read the FPKM values from the supplementary files and write the expression matrix  
-count=read.csv(countsFile, header=T, check.names=F)
+count=read.csv(countsFileName, header=T, check.names=F)
 names(count)[1]="observations"
 write.table(count,file="~/Desktop/IDgse123021_DataMTX.txt", sep="\t", quote=F, row.names=F)
   
