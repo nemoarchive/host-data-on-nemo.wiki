@@ -70,7 +70,7 @@ countsFileName = fnames[1]
 # Read the FPKM values from the supplementary files and write the expression matrix  
 count=read.csv(countsFileName, header=T, check.names=F)
 names(count)[1]="observations"
-write.table(count,file="~/Desktop/IDgse123021_DataMTX.txt", sep="\t", quote=F, row.names=F)
+write.table(count,file="~/Desktop/IDGSE69952_DataMTX.txt", sep="\t", quote=F, row.names=F)
   
 # get ensemble annotation_info. Change the database to point to the right database name. 
 # Here we are using the mouse annotation database
