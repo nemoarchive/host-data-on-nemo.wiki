@@ -58,7 +58,7 @@ obs$type=paste(obs$group,obs$time,sep="_")
 obs$replicate <- ave( 1:nrow(obs), obs$group,obs$type, factor( obs$type), FUN=function(x) 1:length(x) )
   
 # Write the observations file to the file system
-write.table(obs,file="~/Desktop/IDgse123021_COLmeta.tab",sep="\t",row.names=F,quote=F)
+write.table(obs,file="~/Desktop/IDGSE69952_COLmeta.tab",sep="\t",row.names=F,quote=F)
   
 # Download the supplementary files
 sfiles = getGEOSuppFiles('GSE69952',fetch_files=T)
@@ -66,7 +66,7 @@ sfiles = getGEOSuppFiles('GSE69952',fetch_files=T)
 # Read the FPKM values from the supplementary files and write the expression matrix  
 count=read.csv("~/Desktop/GSE69952/GSE69952_fpkm-matrix.csv",header=T,check.names=F)
 names(count)[1]="observations"
-write.table(count,file="~/Desktop/IDgse123021_DataMTX.txt",sep="\t",quote=F,row.names=F)
+write.table(count,file="~/Desktop/IDGSE69952_DataMTX.txt",sep="\t",quote=F,row.names=F)
   
 # get ensemble annotation_info. Change the database to point to the right database name. 
 # Here we are using the mouse annotation database
@@ -83,7 +83,7 @@ genes.ann=merge(ensembl,genes,by.x="Gene.stable.ID",by.y="ensembl_ID")
 names(genes.ann)=c("ensembl_ID","gene_symbol")
   
 # Write the row metadata to the file
-write.table(genes.ann,file="IDgse123021_ROWmeta.tab",sep="\t",quote=F,row.names=F)
+write.table(genes.ann,file="IDGSE69952_ROWmeta.tab",sep="\t",quote=F,row.names=F)
 
 ```
 
