@@ -167,6 +167,14 @@ Please verify that your JSON looks something like this:
 ```
 
 ## 4. Convert the 3-tab format to H5AD
+In this step you will be taking the 3 individuals files created after download and converting them to H5AD file that will be processed for upload. Use the following command: 
 
+```
+h5ad_convert_from_3tab.py --file_prefix=<File Prefix> --output_file=<File Prefix>.h5ad
+```
+The script expects the following files to be present:
+<File Prefix>_COLmeta.tab
+<File Prefix>_DataMTX.txt
+<File Prefix>_ROWmeta.tab
 
 ## 5. Upload/move files to NeMO Archive 
