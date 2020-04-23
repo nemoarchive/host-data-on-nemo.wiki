@@ -173,8 +173,11 @@ In this step you will be taking the 3 individuals files created after download a
 h5ad_convert_from_3tab.py --input_dir=<directory name> --file_prefix=<File Prefix> --output_file=<File Prefix>.h5ad
 ```
 The script expects the following files to be present:
-[File Prefix]_COLmeta.tab
+
+\<File Prefix\>_COLmeta.tab
+
 [File Prefix]_DataMTX.txt
+
 [File Prefix]_ROWmeta.tab
 
 ## 5. Upload/move files to NeMO Archive 
