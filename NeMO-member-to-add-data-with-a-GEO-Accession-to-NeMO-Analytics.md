@@ -27,6 +27,7 @@ colData(rse)$gene_target <- sample_info$gene_target 
 
 ### 1.b Download data from GEO
 If the data is not available at GEO then download the data from GEO using the script below. Please modify it as needed. At the end of running this script
+
 `
 #GSE123021
 #GSE69952
