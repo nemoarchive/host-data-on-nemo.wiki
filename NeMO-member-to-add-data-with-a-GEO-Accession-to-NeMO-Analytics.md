@@ -103,7 +103,7 @@ To standardize loads into NeMO Analytics we use ENSEMBL IDs. This step takes the
 ## 5. Convert gEAR properties file to JSON
 gEAR requires that the dataset has some required properties in a JSON format. This step converts the tab named _metadata_ in the Excel file to a JSON file and converts the values from the first two columns with the names _filed_ and _value_. 
 
-An example of the Excel file with the properties can be found here: https://umgear.org/user_templates/metadata_template.xlsx 
+An example of the Excel file with the properties can be found here: https://umgear.org/user_templates/metadata_example.xlsx 
 
 From Unix command line execute the following command:
 ```
