@@ -12,4 +12,4 @@ Overview
 
 [5. Data tracking and citation with unique identifiers](https://github.com/nemoarchive/host-data-on-nemo/wiki/Data-tracking-and-citation-with-unique-identifiers)
 
-[6. Loading data from GEO/recount to NeMO Analytics]()
+[6. Loading data from GEO/recount to NeMO Analytics](https://github.com/nemoarchive/host-data-on-nemo/wiki/NeMO-member-to-add-data-with-a-GEO-Accession-to-NeMO-Analytics)
