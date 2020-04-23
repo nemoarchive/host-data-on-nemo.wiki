@@ -1,4 +1,4 @@
-# This vignette walks you through the process of downloading a dataset using a GEO ID either from recount or GEO and creating a format that can be imported into NeMO Analytics. This vignette is written with the perspective of a member of NeMO Team. This vignette requires the following high-level steps:
+This vignette walks you through the process of downloading a dataset using a GEO ID either from recount or GEO and creating a format that can be imported into NeMO Analytics. This vignette is written with the perspective of a member of NeMO Team. This vignette requires the following high-level steps:
 
 1. Download data from recount/GEO
 2. Create 3-tab file with experimental metadata, column metadata, and expression matrix
