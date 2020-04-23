@@ -203,7 +203,7 @@ sudo PATH=/usr/local/packages/python-3.5.2/bin:$PATH LD_LIBRARY_PATH=/usr/local/
 ```
 where <input_dir> is the full path to the input directory, and <preprocess_output_file> is where the output should be written.  
 
-The <preprocess_output_file> will contain information for the files that passed QC-checks, and the files in the "incoming" directory will be moved to a directory in "processed" (replace "incoming" with "processed in your directory path to view them).  This file is passed as input into bundle_nemo_files.pl
+The <preprocess_output_file> will contain information for the files that passed QC-checks, and the files in the "incoming" directory will be moved to a directory in "processed" (replace "incoming" with "processed in your directory path to view them).  This file is passed as input into bundle_nemo_files.pl.  If any groups of files did not pass QC-checking the errors can be found in /local/projects-t3/NEMO/incoming/bundle_jobs/\<input_dir_name\>.qc.errors.txt
 
 ### Bundle the H5AD/JSON file together:
 ```
