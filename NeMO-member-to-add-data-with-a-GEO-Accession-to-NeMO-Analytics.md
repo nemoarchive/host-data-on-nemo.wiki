@@ -183,4 +183,4 @@ The script expects the following files to be present:
 ## 5. Upload/move files to NeMO Archive 
 In this step you will upload/move the files to the NeMO Archive folder from where automated scripts will pick up the files and move them to NeMO Analytics. If you need to force a manual move you may follow the alternate instructions below.
 
-Place the H5AD and JSON files in incoming/other/grant/<GSEXXX> directory. 
+Place the H5AD and JSON files in incoming/other/grant/\<GSEXXX\> directory. 
