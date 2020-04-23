@@ -32,6 +32,7 @@ An example of the Excel file with the properties can be found here: https://umge
 
 From Unix command line execute the following command:
 `
+
 convert_excel_metadata_to_json.py -i <Excel filename> -o <Output file name>
 `
 
