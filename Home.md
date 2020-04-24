@@ -6,12 +6,14 @@ Often, readers of papers containing genomic data want to both access the raw dat
 
 Steps:
 
-[1. Upload data to NeMO Archive](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Uploading-data-to-NeMO-Archive). 
+[1. Upload data to NeMO Archive Directly](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Uploading-data-to-NeMO-Archive). 
 
-[2. Organize manuscript data into BDBag](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Organize-manuscript-data-into-BDBag). 
+[2. Upload data to NeMO Archive via GEO or recode site](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Uploading-data-to-NeMO-Archive). 
 
-[3. Display manuscript data on NeMO Analytics](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Display-manuscript-data-on-NeMO-Analytics). 
+[3. Organize manuscript data into BDBag](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Organize-manuscript-data-into-BDBag). 
 
-[4. Data formatting for upload to NeMO Analytics](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Data-formatting-for-upload-to-NeMO-Archive). 
+[4. Display manuscript data on NeMO Analytics](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Display-manuscript-data-on-NeMO-Analytics). 
 
-[5. Data tracking and citation with unique identifiers](https://github.com/nemoarchive/host-data-on-nemo/wiki/Data-tracking-and-citation-with-unique-identifiers).
+[5. Data formatting for upload to NeMO Analytics](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Data-formatting-for-upload-to-NeMO-Archive). 
+
+[6. Data tracking and citation with unique identifiers](https://github.com/nemoarchive/host-data-on-nemo/wiki/Data-tracking-and-citation-with-unique-identifiers).
