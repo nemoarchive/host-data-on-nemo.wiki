@@ -2,7 +2,7 @@ Table of Contents
 
 Overview
 
-[1. Upload data to NeMO Archive](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Uploading-data-to-NeMO-Archive)
+[1. Upload data to NeMO Archive Directly](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Uploading-data-to-NeMO-Archive-Directly)
 
 [2. Organize manuscript data into BDBag](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Organize-manuscript-data-into-BDBag)
 
