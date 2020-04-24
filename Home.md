@@ -8,7 +8,7 @@ Steps:
 
 [1. Upload data to NeMO Archive Directly](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Uploading-data-to-NeMO-Archive). 
 
-[2. Upload data to NeMO Archive via GEO or recode site](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Uploading-data-to-NeMO-Archive). 
+[2. Loading data from GEO/recount to NeMO Analytics](https://github.com/nemoarchive/host-data-on-nemo/wiki/NeMO-member-to-add-data-with-a-GEO-Accession-to-NeMO-Analytics). 
 
 [3. Organize manuscript data into BDBag](https://github.com/nemoarchive/Host_Data_On_NeMO/wiki/Organize-manuscript-data-into-BDBag). 
 
