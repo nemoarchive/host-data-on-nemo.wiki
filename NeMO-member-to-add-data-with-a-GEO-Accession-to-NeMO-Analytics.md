@@ -25,7 +25,7 @@ colData(rse)$gene_target <- sample_info$gene_target 
 ``` 
 
 ### 1.b Download data from GEO
-If the data is not available at GEO then download the data from GEO using the script below. Please modify it as needed. At the end of running this script you will have three files with the prefix ID<GSEXXXXXX>, one for the expression matrix, one with column metadata, and one with row metadata. The row metadata will have gene symbols and will need to be converted to ENSEMBL IDs which is done in the next step.
+If the data is not available at Recount then download the data from GEO using the script below. Please modify it as needed. At the end of running this script you will have three files with the prefix ID<GSEXXXXXX>, one for the expression matrix, one with column metadata, and one with row metadata. The row metadata will have gene symbols and will need to be converted to ENSEMBL IDs which is done in the next step.
 
 ```
 #GSE123021
