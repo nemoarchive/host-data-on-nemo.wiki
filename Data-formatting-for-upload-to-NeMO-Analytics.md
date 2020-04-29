@@ -1,6 +1,6 @@
 The NeMO Analytics website is able to host a wide variety of data types, including bulk RNAseq, single-cell transcriptomic and epigenetic data. In order to properly display your data within NeMO Analytics, we request defined formats and metadata to expedite the process. 
 
-**metadata**
+**Metadata**
 
 All datasets should have companion metadata that describes the dataset and the authors of that data. You can download and fill out [this form](https://docs.google.com/spreadsheets/d/1s7ZJaC9kYyyDnkYShRImmFXV11yxAO70mCV2ZhD1OvM/edit?usp=sharing) and we will use the information for bundling data and annotating datasets on NeMO analytics. Additional information might be needed if you want to tailor your bdbag to your needs, or make specialized displays on NeMO Analytics. 
 
