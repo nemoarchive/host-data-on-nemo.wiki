@@ -12,31 +12,18 @@ We would prefer normalized data in a simple tabular format, where columns are sa
 
 We accept single cell data in either H5 format (anndata object) or as a collection of three files containing gene information, cell information and data respectively. 
 
-Three file format:
+*Three file format:*
 
 Typically MTX format from cell ranger, otherwise the user can provide tab delimited files - one for gene names (ensembl gene symbol), one for cell names, and lastly a count matrix. The file listing cell names can have additional cell metadata if you wish (tSNE coordinates, cell cluster information, cell type identifications etc.) 
 
-H5 (anndata) - 
+*H5 (anndata):* 
 
-The NeMO Analytics site actually runs Scanpy in python to analyze single cell data, so ultimately single cell data is stored as a h5 file / anndata object. If you are able to upload a h5 file, it can be directly added and used natively. Under the code portion of this github repository, you can find some example scripts of converting various datatypes to h5, usually bringing that data into python and finalizing the data with Scanpy. We still need to keep track of ensembl gene names, so the .var slot of the anndata object should have the gene symbol as a single column and the ensembl id as the index (rowname). Example:
-
-index             
-ENSG00000227232      WASH7P
-ENSG00000177757      FAM87B
-ENSG00000225880   LINC00115
-ENSG00000228794   LINC01128
-ENSG00000230368      FAM41C
-ENSG00000187634      SAMD11
-ENSG00000188976       NOC2L
-ENSG00000187961      KLHL17
+The NeMO Analytics site actually runs Scanpy in python to analyze single cell data, so ultimately single cell data is stored as a h5 file / anndata object. If you are able to upload a h5 file, it can be directly added and used natively. Under the code portion of this github repository, you can find some example scripts of converting various datatypes to h5, usually bringing that data into python and finalizing the data with Scanpy. We still need to keep track of ensembl gene names, so the .var slot of the anndata object should have the gene symbol as a single column and the ensembl id as the index (rowname).
 
 In addition, if you would like to present tSNE coordinates, please add them as a column to the .obs slot and name them as 'tSNE_1' and 'tSNE_2'. If you performed uMAP plotting, please just list coordinates under tSNE_1 and tSNE_2 for now, we will add uMAP in the future. 
 
+**Epigenetic data**
 
+If you would like to display epigenetic data, such as ATAC or DNA methylation in a browser-like display, NeMO Analytics works with [EpiViz](https://epiviz.github.io/) to rapidly and dynamically display epigenetic data. We require that data is formatted into bigwig files, and there are a few example scripts in the code section to help you convert various data formats into bigwigs. If you have defined cell types or clusters, consider creating individual bigwig files per cluster/type. These individual cluster/types can be viewed alongside each other for easy comparison. 
 
-bigwig
-
-link to epiviz instructions
-
-link to nemo analytics manual 
 
