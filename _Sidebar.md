@@ -8,8 +8,8 @@ Overview
 
 [3. Organize manuscript data into BDBag](https://github.com/nemoarchive/host-data-on-nemo/wiki/Organize-manuscript-data-into-BDBag)
 
-[4. How to format data for display on NeMO Analytics](https://github.com/nemoarchive/host-data-on-nemo/wiki/Display-manuscript-data-on-NeMO-Analytics)
+[4. Display manuscript data on NeMO Analytics](https://github.com/nemoarchive/host-data-on-nemo/wiki/Display-manuscript-data-on-NeMO-Analytics)
 
-[5. Data formatting for upload to NeMO Analytics](https://github.com/nemoarchive/host-data-on-nemo/wiki/Data-formatting-for-upload-to-NeMO-Analytics)
+[5. How to format data for display on NeMO Analytics](https://github.com/nemoarchive/host-data-on-nemo/wiki/How-to-format-data-for-display-on-NeMO-Analytics)
 
 [6. Data tracking and citation with unique identifiers](https://github.com/nemoarchive/host-data-on-nemo/wiki/Data-tracking-and-citation-with-unique-identifiers)
