@@ -14,11 +14,24 @@ We accept single cell data in either H5 format (anndata object) or as a collecti
 
 Three file format:
 
-Typically MTX format from cell ranger, otherwise csv files... 
+Typically MTX format from cell ranger, otherwise the user can provide tab delimited files - one for gene names (ensembl gene symbol), one for cell names, and lastly a count matrix. The file listing cell names can have additional cell metadata if you wish (tSNE coordinates, cell cluster information, cell type identifications etc.) 
 
-H5 - 
+H5 (anndata) - 
 
-If working in R and using Seurat, 
+The NeMO Analytics site actually runs Scanpy in python to analyze single cell data, so ultimately single cell data is stored as a h5 file / anndata object. If you are able to upload a h5 file, it can be directly added and used natively. Under the code portion of this github repository, you can find some example scripts of converting various datatypes to h5, usually bringing that data into python and finalizing the data with Scanpy. We still need to keep track of ensembl gene names, so the .var slot of the anndata object should have the gene symbol as a single column and the ensembl id as the index (rowname). Example:
+
+index             
+ENSG00000227232      WASH7P
+ENSG00000177757      FAM87B
+ENSG00000225880   LINC00115
+ENSG00000228794   LINC01128
+ENSG00000230368      FAM41C
+ENSG00000187634      SAMD11
+ENSG00000188976       NOC2L
+ENSG00000187961      KLHL17
+
+In addition, if you would like to present tSNE coordinates, please add them as a column to the .obs slot and name them as 'tSNE_1' and 'tSNE_2'. If you performed uMAP plotting, please just list coordinates under tSNE_1 and tSNE_2 for now, we will add uMAP in the future. 
+
 
 
 bigwig
