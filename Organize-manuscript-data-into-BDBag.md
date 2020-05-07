@@ -32,8 +32,8 @@ Clicking on the "Identifier" link downloads the BDBag. This BDBag is like a zip 
 
 Feel free to [contact](https://nemoarchive.org/contact.php) the NeMO team to help you create a BDBag for your paper. We will assist you in data placement in the Archive and organization of the BDBag. Once created, you can use the unique identifier in your paper to report and track your data. We also require a bit of information to publish the BDBag:
 
-Contact-Email:
-Contact-Name:
-External-Description: (Short description of study)
-External-Identifier: (Descriptive title of data - few words)
+Contact-Email:  
+Contact-Name:  
+External-Description: (Short description of study).  
+External-Identifier: (Descriptive title of data - few words). 
 
