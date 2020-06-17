@@ -179,7 +179,7 @@ Please verify that your JSON looks something like this:
 In this step you will be taking the 3 individuals files created after download and converting them to H5AD file that will be processed for upload. Use the following command: 
 
 ```
-h5ad_convert_from_3tab.py --input_dir=<directory name> --file_prefix=<File Prefix> --output_file=<File Prefix>.h5ad
+sudo PATH=/usr/local/packages/python-3.5.2/bin:$PATH LD_LIBRARY_PATH=/usr/local/packages/python-3.5.2/lib:$LD_LIBRARY_PATH -u nemo_dmz /usr/local/packages/python-3.5.2/bin/python3 /local/projects-t3/NEMO/bin/cron/gEAR/bin/h5ad_convert_from_3tab.py --input_dir=<directory name> --file_prefix=<File Prefix> --output_file=<File Prefix>.h5ad
 ```
 The script expects the following files to be present:
 
