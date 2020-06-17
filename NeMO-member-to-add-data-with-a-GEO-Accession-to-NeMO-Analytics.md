@@ -192,7 +192,7 @@ The script expects the following files to be present:
 ## 5. Upload/move files to NeMO Archive 
 In this step you will upload/move the files to the NeMO Archive folder from where automated scripts will pick up the files and move them to NeMO Analytics. If you need to force a manual move you may follow the alternate instructions below.
 
-Place the H5AD and JSON files in incoming/brain/other/grant/\<GSEXXX\> directory. 
+Place the H5AD and JSON files in incoming/brain/other/grant/\<GSEXXX\> directory. If the JSON file looks like "IDGSE######_EXPmeta.json" rename the file to "IDGSE######.json".  The NeMO ingest scripts will not recognize the JSON has paired to the H5AD file if it has that extension, instead recognizing it part of the "TABcounts" file bundle type instead.
 
 NOTE: The following commands are recommended to be run as user "nemo_dmz" via a `sudo -u nemo_dmz` call.  This is to ensure output files are uniformly owned by the same user and escape potential permissions issues.
 
@@ -208,8 +208,6 @@ The <preprocess_output_file> will contain information for the files that passed 
 For more information about the QC preprocess step and a description of the output consult https://github.com/nemoarchive/analytics/blob/master/docs/automatic_ingest_process_flow.md
 
 ### Bundle the H5AD/JSON file together:
-
-Before running the bundling command if the JSON file looks like "IDGSE######_EXPmeta.json" rename the file to "IDGSE######.json".  The NeMO ingest scripts will not recognize the JSON has paired to the H5AD file if it has that extension, instead recognizing it part of the "TABcounts" file bundle type instead.
 
 ```
 sudo SGE_CELL=igs SGE_CLUSTER_NAME=igs SGE_ROOT=/usr/local/packages/sge-root PATH=/usr/local/packages/sge-root/bin/lx24-amd64:$PATH -u nemo_dmz /local/devel/sadkins/nemo_bin/bundle_nemo_files.pl -i <input_file>
