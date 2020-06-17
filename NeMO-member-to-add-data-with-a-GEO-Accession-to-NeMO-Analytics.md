@@ -208,6 +208,9 @@ The <preprocess_output_file> will contain information for the files that passed 
 For more information about the QC preprocess step and a description of the output consult https://github.com/nemoarchive/analytics/blob/master/docs/automatic_ingest_process_flow.md
 
 ### Bundle the H5AD/JSON file together:
+
+Before running the bundling command if the JSON file looks like "IDGSE######_EXPmeta.json" rename the file to "IDGSE######.json".  The NeMO ingest scripts will not recognize the JSON has paired to the H5AD file if it has that extension, instead recognizing it part of the "TABcounts" file bundle type instead.
+
 ```
 sudo SGE_CELL=igs SGE_CLUSTER_NAME=igs SGE_ROOT=/usr/local/packages/sge-root PATH=/usr/local/packages/sge-root/bin/lx24-amd64:$PATH -u nemo_dmz /local/devel/sadkins/nemo_bin/bundle_nemo_files.pl -i <input_file>
 ```
