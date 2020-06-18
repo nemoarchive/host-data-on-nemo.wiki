@@ -175,7 +175,7 @@ Please verify that your JSON looks something like this:
 }
 ```
 
-## 4. Convert the 3-tab format to H5AD
+## 4. Convert the 3-tab format to H5AD (Optional)
 In this step you will be taking the 3 individuals files created after download and converting them to H5AD file that will be processed for upload. Use the following command: 
 
 ```
@@ -185,18 +185,20 @@ The script expects the following files to be present:
 
 \<File Prefix\>_COLmeta.tab
 
-\<File Prefix\>_DataMTX.txt
+\<File Prefix\>_DataMTX.tab
 
 \<File Prefix\>_ROWmeta.tab
+
+This step is not necessary unless you wish to have a local version of the H5AD file on hand or want to bundle H5AD in addition to the 3tab format
 
 ## 5. Upload/move files to NeMO Archive 
 In this step you will upload/move the files to the NeMO Archive folder from where automated scripts will pick up the files and move them to NeMO Analytics. If you need to force a manual move you may follow the alternate instructions below.
 
-Place the H5AD and JSON files in incoming/brain/other/grant/\<GSEXXX\> directory. If the JSON file looks like "IDGSE######_EXPmeta.json" rename the file to "IDGSE######.json".  The NeMO ingest scripts will not recognize the JSON has paired to the H5AD file if it has that extension, instead recognizing it part of the "TABcounts" file bundle type instead.
+Place the 3 tab files, H5AD (optional) and JSON files in incoming/brain/other/grant/\<GSEXXX\> directory. If bundling H5AD and the JSON file looks like "IDGSE######_EXPmeta.json" create a copy of the file with the name "IDGSE######.json".  The NeMO ingest scripts will not recognize the JSON has paired to the H5AD file if it has that extension, instead recognizing it part of the "TABcounts" (3tab) file bundle type instead.
 
 NOTE: The following commands are recommended to be run as user "nemo_dmz" via a `sudo -u nemo_dmz` call.  This is to ensure output files are uniformly owned by the same user and escape potential permissions issues.
 
-### Preprocess and validate H5AD/JSON files
+### Preprocess and validate 3tab/H5AD/JSON files
 
 ```
 sudo PATH=/usr/local/packages/python-3.5.2/bin:$PATH LD_LIBRARY_PATH=/usr/local/packages/python-3.5.2/lib:$LD_LIBRARY_PATH -u nemo_dmz /usr/local/packages/python-3.5.2/bin/python3 /local/devel/sadkins/nemo_bin/preprocess_nemo_bundles.py -I <input_dir> -o <preprocess_output_file>
@@ -207,18 +209,18 @@ The <preprocess_output_file> will contain information for the files that passed 
 
 For more information about the QC preprocess step and a description of the output consult https://github.com/nemoarchive/analytics/blob/master/docs/automatic_ingest_process_flow.md
 
-### Bundle the H5AD/JSON file together:
+### Bundle the 3tab/JSON or H5AD/JSON file together:
 
 ```
 sudo SGE_CELL=igs SGE_CLUSTER_NAME=igs SGE_ROOT=/usr/local/packages/sge-root PATH=/usr/local/packages/sge-root/bin/lx24-amd64:$PATH -u nemo_dmz /local/devel/sadkins/nemo_bin/bundle_nemo_files.pl -i <input_file>
 ```
 where `<input_file>` will be the `<preprocess_output_file>` from the previous command.
 
-This command will use "tar" to archive the H5AD and JSON files into an area in the "release" public area under the filename "\<GSEXXX\>.h5ad.tar".  If the original file directory was in incoming/brain/other/grant/\<GSEXXX\> the bundle will be located in release/brain/other/grant/\<GSEXXX\>
+This command will use "tar" to archive the 3-tab and JSON files (and/or H5AD and JSON files) into an area in the "release" public area under the filename "\<GSEXXX\>.h5ad.tar".  If the original file directory was in incoming/brain/other/grant/\<GSEXXX\> the bundle will be located in release/brain/other/grant/\<GSEXXX\>
 
 For more information about the bundling process and a description of the output consult https://github.com/nemoarchive/analytics/blob/master/docs/automatic_ingest_process_flow.md
 
-### Upload H5AD bundle to cloud
+### Upload TABcounts bundle to cloud
 
 While there are multiple ways to upload the bundled data to the cloud, the easiest way is probably passing an input directory to the script as an argument.
 
@@ -230,4 +232,4 @@ source /local/projects-t3/NEMO/bin/cron/sourcefile
 /usr/local/common/Python-3.7.2/bin/python3 /local/projects-t3/NEMO/bin/cron/analytics/cron_uploader/nemo_upload_crawler.py -id <input_dir> -ob <output_dir> -s /local/devel/sadkins/nemo_bin/get_sample_by_file/BICCN_Merged_2020Q1.xlsx
 ```
 
-where `<input_dir>` is the directory where the H5AD bundle exists on the "release" directory and `<output_dir>` is the path where bundle files will be extracted to before being uploaded to the cloud.  For `<input_dir>` if the original file directory was in incoming/brain/other/grant/<GSEXXX> the bundle will be located in release/brain/other/grant/<GSEXXX>
+where `<input_dir>` is the directory where the H5AD bundle exists on the "release" directory and `<output_dir>` is the path where bundle files will be extracted to before being uploaded to the cloud.  For `<input_dir>` if the original file directory was in incoming/brain/other/grant/<GSEXXX> the bundle will be located in release/brain/other/grant/<GSEXXX>.  This script will convert the TABcounts (3tab) files into H5AD in the output directory and perform some validation checks before uploading to a bucket in the cloud.
