@@ -10,8 +10,8 @@ The software described [here](https://bd2k.ini.usc.edu/tools/bdbag/) allows user
 
 **Command-line software for BDBags**
 
-For users who prefer a command-line option and a programatic solution to download files, see this [github page](https://github.com/fair-research/bdbag) to get code for the 'bdbag' program. With this function, a user can download either all or a partial set of files within a BDBag based on file size, file name or by directory. This [guide](https://github.com/fair-research/bdbag/blob/master/doc/cli.md) provides details for downloading specific files, and the image below reviews a few of the boolean commands that can be used to select files. 
-----
+For users who prefer a command-line option and a programatic solution to download files, see this [github page](https://github.com/fair-research/bdbag) to get code for the 'bdbag' program. With this function, a user can download either all or a partial set of files within a BDBag based on file size, file name or by directory. This [guide](https://github.com/fair-research/bdbag/blob/master/doc/cli.md) provides details for downloading specific files, and the function and options below reviews a few of the boolean commands that can be used to select files. 
+
 #### `--fetch-filter <column><operator><value>`
 Selectively fetch files where entries in `fetch.txt` match the filter expression `<column><operator><value>` where:
 *  `column` is one of the following literal values corresponding to the field names in `fetch.txt`: `url`, `length`, or `filename`
