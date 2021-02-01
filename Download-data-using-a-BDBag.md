@@ -2,7 +2,8 @@ NeMO archive makes use of BDBags to bundle, organize and share datasets. BDBags 
 
 Data can be downloaded with BDBags in a variety of ways. The user first has to download the BDBag file, an example from the Mini-atlas brain study is [here](http://data.nemoarchive.org/publication_release/MOp_MiniAtlas_2020/Analysis_10X_cells_v2_AIBS.tgz). Opening this .tgz file results in a folder that contains multiple files that the BDBag software uses and an empty folder named 'data' that initially is empty. When the user downloads data, it populates this 'data' folder. The 'fetch.txt' contains a list of URL links to the files associated with the BDBag. 
 
- <font size="2"> **GUI interface software for BDBags** </font>
+ <font size="4"> **GUI interface software for BDBags** </font>
+
 The software described [here](https://bd2k.ini.usc.edu/tools/bdbag/) allows users to interact with the BDBag much like would access any other file on their personal computer. 
 
 ![bdbag_gui](https://bd2k.ini.usc.edu/tools/assets/images/bdbag_gui.png)
