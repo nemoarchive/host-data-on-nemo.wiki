@@ -2,13 +2,16 @@ NeMO archive makes use of BDBags to bundle, organize and share datasets. BDBags 
 
 Data can be downloaded with BDBags in a variety of ways. The user first has to download the BDBag file, an example from the Mini-atlas brain study is [here](http://data.nemoarchive.org/publication_release/MOp_MiniAtlas_2020/Analysis_10X_cells_v2_AIBS.tgz). Opening this .tgz file results in a folder that contains multiple files that the BDBag software uses and an empty folder named 'data' that initially is empty. When the user downloads data, it populates this 'data' folder. The 'fetch.txt' contains a list of URL links to the files associated with the BDBag. 
 
+
 **GUI interface software for BDBags**
+
 The software described [here](https://bd2k.ini.usc.edu/tools/bdbag/) allows users to interact with the BDBag much like would access any other file on their personal computer. 
 
 ![bdbag_gui](https://bd2k.ini.usc.edu/tools/assets/images/bdbag_gui.png)
 
 
 **Command-line software for BDBags**
+
 For users who prefer a command-line option and a programatic solution to download files, see this [github page](https://github.com/fair-research/bdbag) to get code for the 'bdbag' program. With this function, a user can download either all or a partial set of files within a BDBag based on file size, file name or by directory. This [guide](https://github.com/fair-research/bdbag/blob/master/doc/cli.md) provides details for downloading specific files, and the function and options below reviews a few of the boolean commands that can be used to select files. 
 
 #### `--fetch-filter <column><operator><value>`
