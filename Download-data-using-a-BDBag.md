@@ -1,0 +1,1 @@
+Data collections are organized on NeMO archive in to BDBags, which have advanced features over traditional methods like tar or zip files.   
