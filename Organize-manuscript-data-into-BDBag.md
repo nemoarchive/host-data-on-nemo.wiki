@@ -30,7 +30,7 @@ Clicking on the "Identifier" link downloads the BDBag. This BDBag is like a zip 
 
 
 
-Feel free to [contact](https://nemoarchive.org/contact.php) the NeMO team to help you create a BDBag for your paper. We will assist you in data placement in the Archive and organization of the BDBag. Once created, you can use the unique identifier in your paper to report and track your data. We also require a bit of information to publish the BDBag:
+Feel free to [contact](https://nemoarchive.org/contact.php) the NeMO team to help you create a BDBag for your paper. We will assist you in data placement in the Archive and organization of the BDBag. Once created, you can use the unique identifier in your paper to report and track your data. Ideally, the user will provide a list of files they want in the BDBag, a completed [metadata sheet](https://github.com/nemoarchive/host-data-on-nemo/raw/master/Yao_Citation_metadata_complete.xlsx) and a bit of information to publish the BDBag:
 
 Contact-Email:  
 Contact-Name:  
