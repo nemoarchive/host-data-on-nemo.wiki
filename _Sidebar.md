@@ -8,7 +8,7 @@ Overview
 
 [3. Organize manuscript data into BDBag](https://github.com/nemoarchive/host-data-on-nemo/wiki/Organize-manuscript-data-into-BDBag)
 
-[4. Download data using a BDBag]
+[4. Download data using a BDBag](https://github.com/nemoarchive/host-data-on-nemo/wiki/Download-data-using-a-BDBag)
 
 [5. Display manuscript data on NeMO Analytics](https://github.com/nemoarchive/host-data-on-nemo/wiki/Display-manuscript-data-on-NeMO-Analytics)
 
