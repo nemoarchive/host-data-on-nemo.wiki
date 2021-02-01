@@ -6,7 +6,7 @@ GUI interface software for BDBags
 
 The software described [here](https://bd2k.ini.usc.edu/tools/bdbag/) allows users to interact with the BDBag much like would access any other file on their personal computer. 
 
-!bdbag_gui](https://bd2k.ini.usc.edu/tools/assets/images/bdbag_gui.png)
+![bdbag_gui](https://bd2k.ini.usc.edu/tools/assets/images/bdbag_gui.png)
 
 Command-line software for BDBags
 
